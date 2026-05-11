@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: 'Segoe UI', sans-serif; background: #f1f0f8; padding: 14px; font-size: 12px; }
+h2.sr-only { position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0,0,0,0); }
+
+.layer-wrap { display: flex; gap: 12px; }
+.layer { flex: 1; background: #fff; border-radius: 10px; border: 2px solid #e0daf5; overflow: hidden; }
+.layer-header { padding: 10px 14px; color: #fff; font-weight: 700; font-size: 13px; display: flex; align-items: center; gap: 6px; }
+.l1-head { background: linear-gradient(90deg,#1F4E79,#7C3AED); }
+.l2-head { background: linear-gradient(90deg,#166534,#2E75B6); }
+.user-badge { background: rgba(255,255,255,0.2); border-radius: 10px; padding: 2px 8px; font-size: 10px; }
+
+.section { padding: 8px 12px; border-bottom: 1px solid #f0eef8; }
+.section:last-child { border-bottom: none; }
+.section-title { font-weight: 700; font-size: 11px; color: #4C1D95; margin-bottom: 6px; text-transform: uppercase; letter-spacing: 0.4px; }
+
+.card-row { display: flex; gap: 6px; flex-wrap: wrap; }
+.mini-card { background: #f8f7ff; border: 1px solid #e0daf5; border-radius: 6px; padding: 5px 8px; font-size: 11px; flex: 1; min-width: 80px; }
+.mini-card .label { color: #6b7280; font-size: 10px; }
+.mini-card .value { font-weight: 700; color: #1e1b4b; font-size: 14px; }
+.mini-card .gauge { height: 3px; background: #e0daf5; border-radius: 2px; margin-top: 4px; }
+.mini-card .gauge-fill { height: 3px; border-radius: 2px; background: linear-gradient(90deg,#7C3AED,#2E75B6); }
+
+.chart-box { background: #f8f7ff; border-radius: 6px; padding: 8px; margin-bottom: 6px; }
+.chart-box .chart-title { font-size: 10px; color: #6b7280; margin-bottom: 6px; font-weight: 600; }
+.fake-area { height: 48px; position: relative; overflow: hidden; }
+.fake-area svg { width: 100%; height: 100%; }
+
+.kpi-table { width: 100%; border-collapse: collapse; font-size: 11px; }
+.kpi-table th { background: #ede9fe; color: #4C1D95; padding: 5px 7px; text-align: left; font-size: 10px; font-weight: 700; }
+.kpi-table td { padding: 4px 7px; border-bottom: 1px solid #f3f0ff; color: #1e1b4b; }
+.kpi-table tr:nth-child(even) td { background: #faf9ff; }
+.dept-row td { background: #ede9fe !important; font-weight: 700; color: #4C1D95; font-size: 10px; }
+
+.badge { display: inline-block; border-radius: 10px; padding: 1px 7px; font-size: 10px; font-weight: 600; }
+.pass { background: #7C3AED22; color: #7C3AED; }
+.watch { background: #FB923C22; color: #C2410C; }
+.alert { background: #D946EF22; color: #A21CAF; }
+.nodata { background: #F3F4F6; color: #9CA3AF; }
+
+.arrow-wrap { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 8px; padding: 0 4px; }
+.arrow { background: #7C3AED; color: #fff; border-radius: 6px; padding: 5px 8px; font-size: 10px; text-align: center; white-space: nowrap; }
+.arrow-line { font-size: 18px; color: #7C3AED; }
+
+.sidebar-panel { background: #1E1B4B; color: #fff; border-radius: 6px; padding: 8px 10px; margin-bottom: 6px; font-size: 10px; line-height: 1.7; }
+.sidebar-panel .panel-title { font-size: 10px; font-weight: 700; color: #C4B5FD; margin-bottom: 4px; }
+.alert-item { padding: 3px 0; border-bottom: 1px solid rgba(255,255,255,0.1); }
+.alert-item:last-child { border-bottom: none; }
+.dot-fuchsia { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #D946EF; margin-right: 4px; }
+.dot-orange { display: inline-block; width: 6px; height: 6px; border-radius: 50%; background: #FB923C; margin-right: 4px; }
+
+.dept-score-bar { display: flex; gap: 4px; flex-wrap: wrap; margin-bottom: 6px; }
+.dept-score-mini { flex: 1; min-width: 70px; background: #f8f7ff; border-radius: 5px; padding: 4px 6px; border-left: 3px solid #7C3AED; }
+.dept-score-mini .dname { font-size: 9px; color: #6b7280; font-weight: 600; }
+.dept-score-mini .dscore { font-size: 12px; font-weight: 700; color: #1e1b4b; }
+.dept-score-mini .dbar { height: 3px; background: #e0daf5; border-radius: 2px; margin-top: 3px; }
+.dept-score-mini .dbar-fill { height: 3px; border-radius: 2px; }
+
+.flow-box { background: #f8f7ff; border: 1px dashed #c4b5fd; border-radius: 8px; padding: 8px 12px; margin-top: 10px; }
+.flow-title { font-size: 10px; font-weight: 700; color: #4C1D95; margin-bottom: 8px; }
+.flow-row { display: flex; align-items: center; gap: 6px; font-size: 10px; color: #374151; margin-bottom: 4px; }
+.flow-node { background: #ede9fe; color: #4C1D95; border-radius: 4px; padding: 3px 8px; font-size: 10px; font-weight: 600; white-space: nowrap; }
+.flow-arrow { color: #7C3AED; font-size: 12px; }
+.flow-desc { color: #6b7280; font-size: 9px; }
+</style>
+</head>
+<body>
+<h2 class="sr-only">ภาพรวม Design Specification Dashboard 2 ระดับ: Executive Layer และ KPI ISO Detail Layer</h2>
+
+<div class="layer-wrap">
+  <div class="layer">
+    <div class="layer-header l1-head">
+      📊 Layer 1 — Executive Summary
+      <span class="user-badge">CEO / CFO</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 Header</div>
+      <div style="background:#1F4E79;border-radius:5px;padding:5px 8px;color:#fff;font-size:10px;display:flex;justify-content:space-between;align-items:center;">
+        <span>🖨 Royal Paper</span>
+        <span style="display:flex;gap:6px;">
+          <span style="background:rgba(255,255,255,0.15);border-radius:8px;padding:2px 7px;">ปี 2569 ▾</span>
+          <span style="background:rgba(255,255,255,0.15);border-radius:8px;padding:2px 7px;">Q2 ▾</span>
+          <span style="background:rgba(255,255,255,0.15);border-radius:8px;padding:2px 7px;">เม.ย. ▾</span>
+        </span>
+        <span style="opacity:0.7;font-size:9px;">🔄 08/05 09:14</span>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 Big 4 KPI Cards</div>
+      <div class="card-row">
+        <div class="mini-card"><div class="label">ยอดขาย</div><div class="value">8.07M</div><div style="font-size:9px;color:#7C3AED;">▲ +0.9% vs เป้า</div><div class="gauge"><div class="gauge-fill" style="width:100%"></div></div></div>
+        <div class="mini-card"><div class="label">Gross Margin</div><div class="value">—%</div><div style="font-size:9px;color:#9CA3AF;">ไม่มีข้อมูล</div><div class="gauge"><div class="gauge-fill" style="width:0%"></div></div></div>
+        <div class="mini-card"><div class="label">OEE</div><div class="value">—%</div><div style="font-size:9px;color:#9CA3AF;">ไม่มีข้อมูล</div><div class="gauge"><div class="gauge-fill" style="width:0%"></div></div></div>
+        <div class="mini-card"><div class="label">On-Time Del.</div><div class="value">—%</div><div style="font-size:9px;color:#9CA3AF;">ไม่มีข้อมูล</div><div class="gauge"><div class="gauge-fill" style="width:0%"></div></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 Trend Charts</div>
+      <div class="chart-box">
+        <div class="chart-title">Revenue vs Target (Area Chart)</div>
+        <div class="fake-area">
+          <svg viewBox="0 0 200 48" preserveAspectRatio="none">
+            <defs><linearGradient id="g1" x1="0" y1="0" x2="0" y2="1"><stop offset="0%" stop-color="#7C3AED" stop-opacity="0.5"/><stop offset="100%" stop-color="#2E75B6" stop-opacity="0.05"/></linearGradient></defs>
+            <path d="M0,35 L35,28 L70,38 L105,26 L140,30 L175,32 L200,32 L200,48 L0,48 Z" fill="url(#g1)"/>
+            <path d="M0,35 L35,28 L70,38 L105,26 L140,30 L175,32 L200,32" fill="none" stroke="#7C3AED" stroke-width="1.5"/>
+            <line x1="0" y1="24" x2="200" y2="24" stroke="#FB923C" stroke-width="1" stroke-dasharray="4,3"/>
+            <text x="170" y="22" font-size="8" fill="#FB923C">เป้า 8M</text>
+          </svg>
+        </div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 AI Summary + Alerts Sidebar</div>
+      <div class="sidebar-panel"><div class="panel-title">💡 Executive Summary</div>ยอดขาย 8.07M — เกินเป้า +0.9%<br>Repeat Customer Rate 51% ต่ำกว่าเป้า<br>รอข้อมูล Production / QA</div>
+      <div class="sidebar-panel"><div class="panel-title">🚨 Critical Alerts</div><div class="alert-item"><span class="dot-fuchsia"></span>Repeat Customer Rate: 51% (เป้า 60%)</div><div class="alert-item"><span class="dot-orange"></span>ยอดขาย ก.พ.: 7.03M ต่ำกว่าเป้า</div></div>
+    </div>
+  </div>
+
+  <div class="arrow-wrap">
+    <div class="arrow">คลิก<br>Alert</div>
+    <div class="arrow-line">⇄</div>
+    <div class="arrow">คลิก<br>KPI Detail</div>
+  </div>
+
+  <div class="layer">
+    <div class="layer-header l2-head">
+      📋 Layer 2 — KPI Detail (ISO 9001)
+      <span class="user-badge">QA / Dept Head</span>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 ISO Readiness + Dept Scores</div>
+      <div style="display:flex;gap:10px;align-items:center;margin-bottom:8px;">
+        <div style="text-align:center;"><div style="font-size:22px;font-weight:700;color:#7C3AED;">68%</div><div style="font-size:9px;color:#6b7280;">ISO Readiness</div></div>
+        <div style="flex:1;"><div style="font-size:9px;color:#6b7280;margin-bottom:3px;">✅ มีข้อมูล 5/16 KPI &nbsp; ⚠️ เฝ้าระวัง 1 ตัว &nbsp; ❌ ว่าง 10 ตัว</div><div style="height:6px;background:#e0daf5;border-radius:3px;"><div style="width:68%;height:6px;background:linear-gradient(90deg,#7C3AED,#2E75B6);border-radius:3px;"></div></div></div>
+      </div>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 ตาราง KPI ครบ 16 ตัว</div>
+      <table class="kpi-table">
+        <tr><th>#</th><th>KPI</th><th>เป้า</th><th>ผลลัพธ์</th><th>สถานะ</th><th>น้ำหนัก</th></tr>
+        <tr class="dept-row"><td colspan="6">🔵 SALES</td></tr>
+        <tr><td>1</td><td>Revenue</td><td>≥8M</td><td>7.97M</td><td><span class="badge watch">เฝ้าระวัง</span></td><td>15%</td></tr>
+        <tr><td>2</td><td>Gross Margin</td><td>≥25%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>10%</td></tr>
+        <tr><td>3</td><td>Estimate Accuracy</td><td>≤5%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>6%</td></tr>
+        <tr><td>4</td><td>DSO</td><td>≤45 วัน</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>5%</td></tr>
+        <tr><td>5</td><td>Repeat Customer</td><td>≥60%</td><td>42%</td><td><span class="badge alert">ไม่ผ่าน</span></td><td>4%</td></tr>
+        <tr class="dept-row"><td colspan="6">🟢 PRODUCTION</td></tr>
+        <tr><td>6</td><td>Scrap Rate</td><td>≤2%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>10%</td></tr>
+        <tr><td>7</td><td>On-Time Delivery</td><td>≥95%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>8%</td></tr>
+        <tr><td>8</td><td>Rework Cost</td><td>≤1%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>5%</td></tr>
+        <tr><td>9</td><td>Machine Utilization</td><td>≥70%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>5%</td></tr>
+        <tr class="dept-row"><td colspan="6">🔴 QA</td></tr>
+        <tr><td>10</td><td>Complaint Rate</td><td>≤2%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>8%</td></tr>
+        <tr><td>11</td><td>Cost of Quality</td><td>≤3%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>7%</td></tr>
+        <tr class="dept-row"><td colspan="6">🟣 PURCHASING</td></tr>
+        <tr><td>12</td><td>Supplier OTD</td><td>≥90%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>5%</td></tr>
+        <tr><td>13</td><td>Price Variance</td><td>≤3%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>4%</td></tr>
+        <tr class="dept-row"><td colspan="6">🔵 HR &nbsp;|&nbsp; ⚫ IT</td></tr>
+        <tr><td>14</td><td>Skill Coverage</td><td>≥90%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>4%</td></tr>
+        <tr><td>15</td><td>ERP Uptime</td><td>≥99.5%</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>3%</td></tr>
+        <tr><td>16</td><td>Time to Fix Bug</td><td>≤24 ชม.</td><td>—</td><td><span class="badge nodata">ไม่มีข้อมูล</span></td><td>1%</td></tr>
+      </table>
+    </div>
+
+    <div class="section">
+      <div class="section-title">🔹 ISO Audit Panel + Data Freshness</div>
+      <div style="font-size:10px;color:#374151;background:#f8f7ff;border-radius:5px;padding:7px 10px;">
+        📁 sales_transactions <span style="color:#7C3AED;font-weight:600;">✅ 08/05/2569</span><br>
+        📁 production_log <span style="color:#9CA3AF;">— ยังไม่มี</span><br>
+        📁 complaint_log <span style="color:#9CA3AF;">— ยังไม่มี</span><br>
+        📁 po_log <span style="color:#9CA3AF;">— ยังไม่มี</span><br>
+        📁 skill_matrix <span style="color:#9CA3AF;">— ยังไม่มี</span><br>
+        📁 it_log <span style="color:#9CA3AF;">— ยังไม่มี</span>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="flow-box">
+  <div class="flow-title">🔗 Navigation Flow ระหว่าง 2 Layer</div>
+  <div class="flow-row">
+    <div class="flow-node">Layer 1</div><div class="flow-arrow">→</div><div>คลิก "KPI Detail" / Alert / Dept Card</div><div class="flow-arrow">→</div><div class="flow-node">Layer 2</div><div class="flow-desc">(scroll to dept or filter)</div>
+  </div>
+  <div class="flow-row">
+    <div class="flow-node">Layer 2</div><div class="flow-arrow">→</div><div>คลิก "← กลับ" / คลิก KPI row</div><div class="flow-arrow">→</div><div class="flow-node">Layer 1</div><div class="flow-desc">/ expand accordion</div>
+  </div>
+</div>
+
+</body>
+</html>
